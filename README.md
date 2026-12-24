@@ -56,6 +56,22 @@ Sau đó gõ tự nhiên: *"lên design màn lọc hội thoại theo nguồn #3
 Skill hỏi Web/Mobile và chế độ (lên design / code chuẩn / review), dựng màn trong playground bằng @pancake/ui, tự chạy lint và soát checklist.
 Hook chặn ngay khi AI ghi mã hex, px tự đặt hoặc import antd trực tiếp — AI phải sửa trước khi làm tiếp.
 
+**Codex CLI** (skill + hook):
+```bash
+# chạy ở thư mục chứa repo design system
+codex plugin marketplace add ./pancake-design-system
+codex plugin add pancake-ui-dev@pancake
+```
+Mở phiên Codex mới, gõ tự nhiên như trên, hoặc gõ `$` rồi chọn `pancake-ui-dev`.
+Hook chỉ chạy sau khi được duyệt: gõ `/hooks` để xem và tin cậy hook của plugin (phải duyệt lại mỗi khi plugin cập nhật hook).
+
+**Antigravity CLI (`agy`)** (skill + hook, cần từ bản 1.5.21):
+```bash
+# trỏ thẳng tới thư mục plugin, không cần thêm marketplace
+agy plugin install ./pancake-design-system/plugins/pancake-ui-dev
+```
+Mở phiên `agy` mới, gõ tự nhiên như trên, hoặc gõ `/pancake-ui-dev`.
+
 **Cursor, GitHub Copilot, Codex, editor khác:** chép từ `plugins/pancake-ui-dev/templates/` vào gốc repo sản phẩm:
 `AGENTS.md`, `CLAUDE.md`, `.cursor/rules/pancake-ui.mdc`, `.github/copilot-instructions.md`. Các file này trỏ tới tài liệu nằm sẵn trong
 `node_modules/@pancake/ui/docs/` và `node_modules/@pancake/tokens/dist/docs/tokens.md`.
